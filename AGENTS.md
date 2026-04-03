@@ -34,6 +34,11 @@
 1. `docs/INDEX.md` — 目次と推奨読順
 2. 変更・追記するときは **該当トピックの1ファイル** に集約し、`INDEX.md` のリンクだけ更新する
 
+## GitHub
+
+- **正のリモート:** `https://github.com/odyu/diys.git`（ユーザー `odyu`）
+- **`gh` で副作用ある操作をするとき:** アクティブが `odyu` でなければ `gh auth switch -u odyu` → 作業 → 元のアクティブユーザーへ `gh auth switch` で戻す。詳細は `.cursor/rules/github-gh-odyu.mdc`。
+
 ## 言語・スタイル
 
 - プロジェクト説明・思想系ドキュメントの主言語: **日本語**

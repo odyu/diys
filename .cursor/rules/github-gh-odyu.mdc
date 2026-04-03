@@ -1,0 +1,43 @@
+---
+description: GitHub CLI は odyu アカウントで操作し、終了後に元のアクティブアカウントへ戻す
+alwaysApply: true
+---
+
+# GitHub CLI（gh）— ユーザー `odyu` での操作
+
+このリポジトリの **GitHub 上の正** は `https://github.com/odyu/diys.git`（ユーザー **odyu**）である。
+
+## いつ適用するか
+
+`gh` で **リポジトリ作成・push 用 URL・API・PR・リリース** など GitHub へ副作用がある操作をするとき。
+
+## 手順
+
+1. **現在のアクティブアカウントを記録する**（戻すため）:
+
+   ```bash
+   gh auth status
+   ```
+
+2. **アクティブが `odyu` でない場合**、操作前に切り替える:
+
+   ```bash
+   gh auth switch -u odyu
+   ```
+
+3. **`odyu` として** `gh` / `git push`（HTTPS で gh が認証する場合）を実行する。
+
+4. **作業が終わったら**、手順 1 で **Active account** だったユーザーに戻す:
+
+   ```bash
+   gh auth switch -u <元のアクティブユーザー名>
+   ```
+
+## リモート URL
+
+- 期待する `origin`: `https://github.com/odyu/diys.git`
+
+## 注意
+
+- **SSH リモート**の場合、`gh auth switch` は `git` の鍵選択には効かない。SSH で `odyu` に push するなら、SSH 設定（`Host` / `IdentityFile`）を別途合わせる。
+- チームでアクティブアカウント名が違う場合でも、「**非 odyu → odyu に切替 → 作業 → 元へ戻す**」の形は同じ。
