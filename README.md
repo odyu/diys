@@ -13,8 +13,9 @@
 
 ## 現状
 
-リポジトリ初期化・ドキュメント整備フェーズです。パイプライン実装・Gem はこれから追加します。
+- **Phase 1 / 2:** `rake pipeline:extract`（既定 Adapter: `diy_lab`）と `rake pipeline:transform`（要 `GEMINI_API_KEY` または `GOOGLE_API_KEY`）で、生 JSON → `data/materials/*.yml` まで実行可能。
+- **Phase 3:** `Diys::Material` などの読み取り API は未実装（YAML はリポジトリ上のファイルとして利用）。
 
 ## ライセンス
 
-（未設定の場合は後で `LICENSE` を追加してください。）
+MIT（`diys.gemspec` およびリポジトリ直下の `LICENSE` を参照）。

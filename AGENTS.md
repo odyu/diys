@@ -6,22 +6,23 @@
 
 **DIYS（Do It Yourself Standard）** — DIY資材のオープンマスタデータ基盤（YAML中心・OSS）。現状は木材から開始。
 
-## リポジトリマップ（予定・現状）
+## リポジトリマップ（現状）
 
 | パス | 役割 |
 |------|------|
 | `docs/` | 思想・目的・アーキテクチャ・データ契約（人間・AI共通の正本） |
-| `data/raw/` | Phase 1: スクレイプ生データ（加工なし JSON） |
-| `data/materials.yml` | Phase 2 出力: 名寄せ・規格化済みマスタ |
-| （予定）Gem ソース | Phase 3: `Diys::Material` 等の PORO・遅延ロード |
+| `data/raw/<source_key>/` | Phase 1: スクレイプ生データ（加工なし JSON、日付ファイル） |
+| `data/materials/` | Phase 2 出力: カテゴリ別 YAML（例: `panel.yml`） |
+| `lib/diys/` | Gem: `Diys::Scraper`（`ADAPTERS` に登録されたサイト用。現状は `diy_lab` のみ）、`Diys::Pipeline::LlmTransformer` |
+| `Rakefile` | `pipeline:extract` / `pipeline:transform` / `pipeline:run_all` |
 
-未作成のディレクトリは、実装フェーズで追加する。
+Phase 3 の `Diys::Material`（PORO・遅延ロード）は **未実装**。
 
 ## 3フェーズ（責務の分離）
 
 1. **Extract** — Nokogiri 等で収集 → `data/raw/*.json`（生のまま）
-2. **Transform** — LLM で名寄せ・寸法・物理パラメータ推論 → `data/materials.yml`
-3. **Provide** — Ruby Gem（Rails/AR 非依存）、`Diys::Material.all` / `find(id)` 等
+2. **Transform** — LLM（現行: Gemini）で名寄せ・寸法など → `data/materials/<category>.yml`
+3. **Provide** — （予定）Rails/AR 非依存の `Diys::Material.all` / `find(id)` 等
 
 ## 設計原則（要約）
 
@@ -42,4 +43,4 @@
 ## 言語・スタイル
 
 - プロジェクト説明・思想系ドキュメントの主言語: **日本語**
-- コード識別子・将来の API 名: 英語（例: `materials.yml` のキー設計は `docs/data-contract.md` に記載予定）
+- コード識別子・将来の API 名: 英語（正規化 YAML のキー方針は `docs/data-contract.md`）

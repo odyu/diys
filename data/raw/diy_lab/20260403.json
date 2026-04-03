@@ -1,0 +1,54 @@
+{
+  "scraped_at": "2026-04-03T22:10:41Z",
+  "source_key": "diy_lab",
+  "items": [
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1500×900",
+      "raw_price": "13,387 円",
+      "url": "https://diy-lab.jp/goods/detail/4915/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1200×900",
+      "raw_price": "10,736 円",
+      "url": "https://diy-lab.jp/goods/detail/2065/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1800×600",
+      "raw_price": "10,791 円",
+      "url": "https://diy-lab.jp/goods/detail/1658/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1500×600",
+      "raw_price": "8,943 円",
+      "url": "https://diy-lab.jp/goods/detail/1780/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1200×600",
+      "raw_price": "7,172 円",
+      "url": "https://diy-lab.jp/goods/detail/1576/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1800×500",
+      "raw_price": "8,998 円",
+      "url": "https://diy-lab.jp/goods/detail/126/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1500×500",
+      "raw_price": "7,469 円",
+      "url": "https://diy-lab.jp/goods/detail/469/"
+    },
+    {
+      "source": "diy_lab",
+      "raw_title": "18×1200×500",
+      "raw_price": "5,984 円",
+      "url": "https://diy-lab.jp/goods/detail/479/"
+    }
+  ]
+}
